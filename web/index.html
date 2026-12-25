@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenTrace Web - Hantek DSO5072P</title>
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/bus.css">
+<link rel="stylesheet" href="css/analysis.css">
+<link rel="stylesheet" href="css/session.css">
+<link rel="stylesheet" href="css/vertical.css">
+<link rel="stylesheet" href="css/pairing.css">
+</head>
+<body>
+<header>
+  <h1>OpenTrace <span>Web</span> <small class="exp-badge" title="Experimental software: work in progress, tested on one scope">experimental</small></h1>
+<nav id="tabs" aria-label="Views">
+  <button data-tab="ws" class="active">Workbench</button>
+  <button data-tab="diag">Diagnosis</button>
+  <button data-tab="report">Report</button>
+  <button data-tab="install">Install</button>
+  <button data-tab="help">Help</button>
+</nav>
+  <div id="conn"><span id="connBadge" class="badge off" title="Connection state. The simulator is a built-in signal source, not a scope.">not connected</span></div>
+  <label id="simSourceBox" class="simsel" hidden>Signal <select id="simSource" aria-label="Simulator signal"></select></label>
+  <div class="actions">
+    <button id="btnConnect" class="primary">Connect scope</button>
+    <button id="btnSim">Use simulator</button>
+    <button id="btnDisconnect" hidden>Disconnect</button>
+    <span class="sep"></span>
+    <button id="btnTheme" title="Dark / light theme [T]" aria-label="Toggle theme">Theme</button>
+    <button id="btnScaleDn" class="sq" title="Smaller interface" aria-label="Smaller interface">A&minus;</button>
+    <button id="btnScaleUp" class="sq" title="Larger interface" aria-label="Larger interface">A+</button>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+
+<main>
+<section id="tab-ws">
+  <div id="wsbar" class="wsbar"></div>
+  <div id="ws"></div>
+</section>
+
+<section id="tab-diag" hidden>
+  <h2>Run diagnosis</h2>
+  <p>Collects what a developer needs to understand a problem (versions, link test, STATUS, system reads, one self-test record). All steps read only; a step that fails does not stop the others.
+  A report is also produced without a scope, so a failed connection can be reported too.</p>
+  <div class="form">
+    <label>Extra words to remove (comma separated, optional - for example your name or computer name)<input id="extraWords" type="text" autocomplete="off"></label>
+    <label>Note for the developer (optional)<textarea id="userNote" rows="2"></textarea></label>
+    <label class="filebtn">Attach panel.json (optional; from <code>python3 tools/learn_panel.py</code>)<input id="panelLoad" type="file" accept=".json,application/json"></label>
+    <p id="panelStatus" class="muted">No panel.json attached. It holds key codes, knobs and LEDs of your front panel, nothing else.</p>
+    <button id="btnDiag" class="primary">Run diagnosis</button>
+  </div>
+  <div id="diagPairing"></div>
+  <ol id="stages" class="stages"></ol>
+</section>
+
+<section id="tab-report" hidden>
+  <h2>Report</h2>
+  <div id="reportPairBox" class="banner info" hidden style="margin:.3rem 0 .6rem"><h4>This report is not complete: the shell of the scope is locked</h4>
+    <p>The fields that need the shell are left out ("shell is locked: pair for the full report"). Pair this browser once (press the blinking MATH key on the scope) and run the diagnosis again.</p>
+    <button id="btnReportPair" class="primary">Pair this browser and run again</button></div>
+  <div class="toolbar">
+    <button id="btnDlJson">Download .json</button>
+    <button id="btnDlMd">Download ticket (.md)</button>
+    <button id="btnCopy">Copy ticket text</button>
+    <label class="filebtn">Load report (.json)<input id="fileLoad" type="file" accept=".json,application/json"></label>
+  </div>
+  <div class="form inline">
+    <label>Issue tracker URL<input id="repoUrl" type="url" placeholder="https://github.com/owner/repo" autocomplete="off"></label>
+    <label>Type<select id="repoKind"><option value="github">GitHub</option><option value="gitlab">GitLab</option></select></label>
+    <button id="btnIssue">Open prefilled issue</button>
+  </div>
+  <p class="muted">The issue link carries a shortened summary only. Attach the downloaded .json to the issue. Nothing is sent by this page; the link opens the tracker in a new tab and you press "Submit" yourself.</p>
+  <p id="reportStatus" class="muted">No report yet. Run a diagnosis or load a .json file.</p>
+  <div id="privacyBox" class="privacy" hidden></div>
+  <h3>Preview (this is exactly what the files contain)</h3>
+  <div class="toolbar"><button id="pvMd" class="active">Ticket (Markdown)</button><button id="pvJson">JSON</button></div>
+  <pre id="preview" class="preview">-</pre>
+</section>
+
+<section id="tab-install" hidden>
+  <h2>Install OpenTrace over WebUSB</h2>
+  <p>Puts <code>otd</code>, <code>otdog</code>, the boot script and the UI assets onto the scope - the same, md5-verified path as the command-line installer
+  (<code>python3 tools/install.py</code>, see <code>docs/INSTALL.md</code>). <b>This is a state-changing operation, not a measurement widget</b>: it is deliberately its own tab, not a window you can drag away.
+  Nothing here is the firmware's own doing: unlike every other command in this app, the correctness of a write has to live entirely in this page - the firmware does not hold anyone's hand while writing to <code>/own</code> or <code>/dso/run.sh</code>.
+  An installed OpenTrace (otd) allows this only for a <b>paired</b> browser (section Pairing below: one press of the blinking MATH key on the scope, once); the first installation on the original program needs no pairing.
+  Every file goes to <code>&lt;name&gt;.new</code> first, is md5-checked, and is only then moved onto its final name; a broken transfer never leaves a half-written file at the final name.</p>
+  <div class="banner info" id="installWarnReal" style="margin:.6rem 0 0"><h4>Only ever run this against the real scope once you, the owner, have reviewed it yourself.</h4>
+    <p>Everything in this page was tested against a simulator and a mock device, never against the real hardware. Watch the step log while it runs.</p></div>
+
+  <h3>1. Connect</h3>
+  <div class="toolbar">
+    <button id="instConnect" class="primary">Connect scope (for install)</button>
+    <button id="instDisconnect" hidden>Disconnect</button>
+    <span id="instConnBadge" class="badge off">not connected</span>
+  </div>
+  <p class="muted">This uses its own USB connection, independent of the Workbench tab's "Connect scope" / simulator. Close other tools that use the scope first (only one program can hold the USB interface);
+  see <a href="#" data-help-usb>USB permission problems</a> below.</p>
+
+  <div id="instPairing"></div>
+
+  <h3>2. Check (read-only)</h3>
+  <p class="muted">Check also asks the scope which model it is (read-only commands: board, kernel, version of the original program, type name, FPGA design, EEPROM options, display) and compares that with the device profiles.
+  <b>Experimental:</b> only the DSO5072P has a profile. On any other scope nothing is installed and nothing is written; the original program keeps running.
+  What to send to get your model supported: <code>docs/CONTRIBUTING-DEVICES.md</code>.</p>
+  <div class="toolbar">
+    <button id="instCheck" disabled>Check</button>
+  </div>
+  <dl id="instState" class="kv muted"><dt>State</dt><dd>not checked yet</dd></dl>
+  <ol id="instFiles" class="stages"></ol>
+  <ol id="instWayBack" class="stages"></ol>
+
+  <h3>3. Firmware files</h3>
+  <p class="muted">Pick the files from your checkout or release package (built with <code>make -C target/otd arm; make -C target otdog ownd; python3 tools/ui_assets.py</code>, or already built in a release archive).
+  Only the files needed for the action you choose below have to be picked; a missing file is reported, never guessed at.</p>
+  <div id="instFilePickers" class="form"></div>
+  <label class="filebtn">run.sh (target/boot/run.sh, only for "Install boot chain" below)<input id="instRunsh" type="file"></label>
+
+  <h3>4. Actions</h3>
+  <div class="toolbar">
+    <button id="instInstall" class="primary" disabled>Install / Update</button>
+    <button id="instInstallBoot" disabled>Install boot chain (autostart)&hellip;</button>
+    <button id="instUninstall" disabled>Uninstall&hellip;</button>
+    <label><input id="instPurge" type="checkbox"> also remove our files on the scope (--purge)</label>
+  </div>
+  <p id="instActionNote" class="muted"></p>
+
+  <h3>Step log</h3>
+  <p class="muted">Every shell request, file transfer and status check this page sends, live, in order. A failed step stops everything after it; the last confirmed device state is reported below the log.</p>
+  <ol id="instSteps" class="stages steplog"></ol>
+  <div id="instResult" class="banner" hidden></div>
+</section>
+
+<section id="tab-help" hidden>
+  <h2>Help</h2>
+  <h3>The workbench</h3>
+  <p>Every view is a window you place yourself: drag the title bar to move, drag the edges and corners to resize, double click the title bar to maximize. Windows snap to a grid (hold Alt or Shift for free movement) and may overlap. Use <b>Layouts</b> for the presets, to save and name layouts, and to export or import them as a file; the last layout comes back when you reopen the page. Press <kbd>?</kbd> on the workbench for the keyboard shortcuts.</p>
+  <p>The only settings this page ever sends to the scope are the time base, the trigger and RUN / STOP / SINGLE (the scope checks every value itself). Voltage settings are shown, never changed. With a real scope the controls stay locked until you tick <b>Enable control</b>; the simulator is unlocked. The <b>Status / Link</b> widget lists every command that was sent.</p>
+  <h3>What is in a report, and what is not</h3>
+  <p>Included: browser and operating system, the USB descriptors of the scope, the result of a few link commands, STATUS values, the process list, system messages,
+  disk and memory use, the sizes (not contents) of our own files, and counts / minimum / maximum of one test record.</p>
+  <p>Removed before you see it: serial numbers, MAC and IP addresses, host names, user names in paths, and every line that looks like a password or Wi-Fi secret.
+  Never included: waveform samples, calibration files, vendor program files. You see the exact text before saving it. Nothing is uploaded: this page has no server, uses no
+  external scripts and sends no data anywhere. You decide where the file goes.</p>
+  <p>The redaction finds patterns and cannot know every private word. Read the preview before you post it, and use the "extra words" field for names.</p>
+  <h3>Pairing (shell access)</h3>
+  <p>An installed OpenTrace (otd) runs shell commands and file transfers only for a browser that was allowed once at the scope. The <b>Pairing</b> section (Install tab, Diagnosis tab, or the Pairing widget) asks: click
+  "Pair this browser", then press the blinking <b>MATH</b> key on the scope within 30 s (any other key says no). The token stays in this browser, for this page address only, and is never part of a log, a report or a ticket.
+  Without it the diagnosis still works but leaves the shell fields out; the installer asks by itself when it needs it. Measuring and controlling never need it.</p>
+  <h3>Connection problems</h3>
+  <ul>
+    <li><b>Linux:</b> the kernel driver <code>cdc_subset</code> grabs the scope. Run <code>./install.sh</code> (installs the udev rule <code>tools/70-hantek-dso.rules</code>), see README.</li>
+    <li><b>Windows:</b> install the WinUSB driver for 049f:505a with Zadig (the Hantek PC software stops working with it).</li>
+    <li><b>macOS:</b> normally works; close other programs that use the scope.</li>
+    <li><b>Firefox / Safari:</b> no WebUSB. Use Chrome, Edge or Opera, or run <code>python3 -m opentrace diag</code> and open its .json here with "Load report".</li>
+    <li>The scope must run OpenTrace (otd). With only the vendor program the link commands used here are not answered.</li>
+  </ul>
+  <p class="muted">Page version <span id="ver"></span>. Source and documentation: web/README.md in the OpenTrace repository.</p>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

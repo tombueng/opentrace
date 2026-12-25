@@ -1,0 +1,625 @@
+{
+ "schema": "opentrace-panel/1",
+ "created": "2026-12-03T02:17:00Z",
+ "tool": "learn_panel.py",
+ "keys": {
+  "CT-AUTOSET": {
+   "code": 0,
+   "extra": [
+    1
+   ]
+  },
+  "CT-RS": {
+   "code": 48,
+   "extra": [
+    49
+   ]
+  },
+  "MENU-SR": {
+   "code": 16,
+   "extra": [
+    17
+   ]
+  },
+  "MENU-MEASURE": {
+   "code": 22,
+   "extra": [
+    23
+   ]
+  },
+  "MENU-ACQUIRE": {
+   "code": 18,
+   "extra": [
+    19
+   ]
+  },
+  "MENU-UTILITY": {
+   "code": 36,
+   "extra": [
+    37
+   ]
+  },
+  "MENU-CURSOR": {
+   "code": 20,
+   "extra": [
+    21
+   ]
+  },
+  "MENU-DISPLAY": {
+   "code": 4,
+   "extra": [
+    5
+   ]
+  },
+  "VT-MATH-MENU": {
+   "code": 84,
+   "extra": [
+    85
+   ]
+  },
+  "VT-CH1-MENU": {
+   "code": 50,
+   "extra": [
+    51
+   ]
+  },
+  "VT-CH1-PSUB": {
+   "code": 41,
+   "extra": [
+    44,
+    40,
+    45,
+    41,
+    44,
+    40,
+    45,
+    41,
+    44,
+    40,
+    45,
+    41,
+    44,
+    40,
+    45,
+    41,
+    44,
+    40,
+    45
+   ]
+  },
+  "VT-CH1-PADD": {
+   "code": 44,
+   "extra": [
+    41,
+    45,
+    40,
+    44,
+    41,
+    45,
+    40,
+    44,
+    41,
+    45,
+    40,
+    44,
+    41,
+    45
+   ]
+  },
+  "VT-CH1-PZERO": {
+   "code": 42,
+   "extra": [
+    43
+   ]
+  },
+  "VT-CH1-VBSUB": {
+   "code": 92,
+   "extra": [
+    88,
+    93,
+    89,
+    92,
+    88,
+    93,
+    89
+   ]
+  },
+  "VT-CH1-VBADD": {
+   "code": 88,
+   "extra": [
+    92,
+    89,
+    93,
+    88,
+    92,
+    89,
+    93
+   ]
+  },
+  "VT-CH2-MENU": {
+   "code": 68,
+   "extra": [
+    69
+   ]
+  },
+  "VT-CH2-PSUB": {
+   "code": 124,
+   "extra": [
+    120,
+    125,
+    121,
+    124,
+    120,
+    125,
+    121,
+    124,
+    120,
+    125,
+    121,
+    124
+   ]
+  },
+  "VT-CH2-PADD": {
+   "code": 125,
+   "extra": [
+    120,
+    124,
+    121,
+    125,
+    120,
+    124,
+    121,
+    125,
+    120,
+    124,
+    121,
+    125,
+    120
+   ]
+  },
+  "VT-CH2-PZERO": {
+   "code": 121,
+   "extra": [
+    122,
+    123
+   ]
+  },
+  "VT-CH2-VBSUB": {
+   "code": 8,
+   "extra": [
+    13,
+    9,
+    12,
+    8,
+    13,
+    9
+   ]
+  },
+  "VT-CH2-VBADD": {
+   "code": 8,
+   "extra": [
+    12,
+    9,
+    13,
+    8,
+    12,
+    9,
+    13
+   ]
+  },
+  "HZ-PSUB": {
+   "code": 108,
+   "extra": [
+    104,
+    105,
+    104,
+    109,
+    105,
+    108,
+    104,
+    109,
+    105,
+    108,
+    104,
+    109,
+    105,
+    108,
+    104,
+    109,
+    105
+   ]
+  },
+  "HZ-PADD": {
+   "code": 104,
+   "extra": [
+    108,
+    105,
+    109,
+    104,
+    108,
+    105,
+    109,
+    104,
+    108,
+    105,
+    109,
+    104,
+    108,
+    105
+   ]
+  },
+  "HZ-TBSUB": {
+   "code": 25,
+   "extra": [
+    28,
+    24,
+    29,
+    25
+   ]
+  },
+  "HZ-TBADD": {
+   "code": 24,
+   "extra": [
+    28,
+    25,
+    29,
+    24
+   ]
+  },
+  "TG-MENU": {
+   "code": 96,
+   "extra": [
+    97
+   ]
+  },
+  "TG-PSUB": {
+   "code": 72,
+   "extra": [
+    77,
+    73,
+    76,
+    72,
+    77,
+    73,
+    76,
+    72,
+    77,
+    73,
+    76,
+    72,
+    77,
+    73,
+    76
+   ]
+  },
+  "TG-PADD": {
+   "code": 77,
+   "extra": [
+    72,
+    76,
+    73,
+    77,
+    72,
+    76,
+    73,
+    77,
+    72,
+    76,
+    73,
+    77
+   ]
+  },
+  "TG-PZERO": {
+   "code": 74,
+   "extra": [
+    75
+   ]
+  },
+  "TG-PHALF": {
+   "code": 98,
+   "extra": [
+    99
+   ]
+  },
+  "TG-FORCE": {
+   "code": 102,
+   "extra": [
+    103
+   ]
+  },
+  "TG-PROBECHECK": {
+   "code": 118,
+   "extra": [
+    119
+   ]
+  },
+  "FN-1": {
+   "code": 38,
+   "extra": [
+    39
+   ]
+  },
+  "FN-2": {
+   "code": 54,
+   "extra": [
+    55
+   ]
+  },
+  "FN-3": {
+   "code": 86,
+   "extra": [
+    87
+   ]
+  },
+  "FN-4": {
+   "code": 6,
+   "extra": [
+    7
+   ]
+  },
+  "FN-5": {
+   "code": 80,
+   "extra": [
+    81
+   ]
+  },
+  "FN-6": {
+   "code": 82,
+   "extra": [
+    83
+   ]
+  },
+  "FN-7": {
+   "code": 32,
+   "extra": [
+    33
+   ]
+  },
+  "FN-MLEFT": {
+   "code": 57,
+   "extra": [
+    60,
+    56,
+    61,
+    57,
+    60,
+    56,
+    61,
+    57,
+    60,
+    61,
+    60,
+    61,
+    60
+   ]
+  },
+  "FN-MRIGHT": {
+   "code": 61,
+   "extra": [
+    56,
+    60,
+    57,
+    61,
+    56,
+    60,
+    57,
+    61,
+    56,
+    57,
+    56,
+    57,
+    56
+   ]
+  },
+  "FN-MZERO": {
+   "code": 57,
+   "extra": [
+    58,
+    59
+   ]
+  },
+  "CT-HELP": {
+   "code": 66,
+   "extra": [
+    67
+   ]
+  },
+  "CT-DS": {
+   "code": 52,
+   "extra": [
+    53
+   ]
+  },
+  "CT-STU": {
+   "code": 70,
+   "extra": [
+    71
+   ]
+  },
+  "HZ-MENU": {
+   "code": 64,
+   "extra": [
+    65
+   ]
+  },
+  "HZ-PZERO": {
+   "code": 106,
+   "extra": [
+    107
+   ]
+  },
+  "FN-0": {
+   "code": 34,
+   "extra": [
+    35
+   ]
+  }
+ },
+ "skipped": [],
+ "f_keys": [
+  "FN-0",
+  "FN-1",
+  "FN-2",
+  "FN-3",
+  "FN-4",
+  "FN-5",
+  "FN-6",
+  "FN-7"
+ ],
+ "knobs": [
+  {
+   "id": "VT-CH1-P",
+   "add": "VT-CH1-PADD",
+   "sub": "VT-CH1-PSUB",
+   "cycle": [
+    44,
+    41,
+    45,
+    40
+   ],
+   "push": "VT-CH1-PZERO",
+   "push_code": 42,
+   "effect_seen": null
+  },
+  {
+   "id": "VT-CH2-P",
+   "add": "VT-CH2-PADD",
+   "sub": "VT-CH2-PSUB",
+   "cycle": [
+    125,
+    120,
+    124,
+    121
+   ],
+   "push": "VT-CH2-PZERO",
+   "push_code": 121,
+   "effect_seen": null
+  },
+  {
+   "id": "VT-CH1-VB",
+   "add": "VT-CH1-VBADD",
+   "sub": "VT-CH1-VBSUB",
+   "cycle": [
+    88,
+    92,
+    89,
+    93
+   ],
+   "push": null,
+   "push_code": null,
+   "effect_seen": null
+  },
+  {
+   "id": "VT-CH2-VB",
+   "add": "VT-CH2-VBADD",
+   "sub": "VT-CH2-VBSUB",
+   "cycle": [
+    8,
+    12,
+    9,
+    13
+   ],
+   "push": null,
+   "push_code": null,
+   "effect_seen": null
+  },
+  {
+   "id": "HZ-P",
+   "add": "HZ-PADD",
+   "sub": "HZ-PSUB",
+   "cycle": [
+    104,
+    108,
+    105,
+    109
+   ],
+   "push": "HZ-PZERO",
+   "push_code": 106,
+   "effect_seen": null
+  },
+  {
+   "id": "HZ-TB",
+   "add": "HZ-TBADD",
+   "sub": "HZ-TBSUB",
+   "cycle": [
+    24,
+    28,
+    25,
+    29
+   ],
+   "push": null,
+   "push_code": null,
+   "effect_seen": null
+  },
+  {
+   "id": "TG-P",
+   "add": "TG-PADD",
+   "sub": "TG-PSUB",
+   "cycle": [
+    77,
+    72,
+    76,
+    73
+   ],
+   "push": "TG-PZERO",
+   "push_code": 74,
+   "effect_seen": null
+  },
+  {
+   "id": "FN-M",
+   "add": "FN-MRIGHT",
+   "sub": "FN-MLEFT",
+   "cycle": [
+    61,
+    56,
+    60,
+    57
+   ],
+   "push": "FN-MZERO",
+   "push_code": 57,
+   "effect_seen": null
+  }
+ ],
+ "leds": {
+  "0": {
+   "mask": "0x01",
+   "led": "KNOB",
+   "note": ""
+  },
+  "2": {
+   "mask": "0x04",
+   "led": "RUN",
+   "note": ""
+  },
+  "3": {
+   "mask": "0x08",
+   "led": "STOP",
+   "note": ""
+  },
+  "4": {
+   "mask": "0x10",
+   "led": "CH1",
+   "note": ""
+  },
+  "5": {
+   "mask": "0x20",
+   "led": "MATH",
+   "note": ""
+  },
+  "6": {
+   "mask": "0x40",
+   "led": "CH2",
+   "note": ""
+  }
+ },
+ "leds_source": "manual",
+ "notes": [],
+ "counts": {
+  "keys_learned": 48,
+  "keys_skipped": 0,
+  "f_keys": 8,
+  "knobs": 8,
+  "push_knobs": 5,
+  "leds": 6
+ }
+}

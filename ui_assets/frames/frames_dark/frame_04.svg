@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#0F141A"/>
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E88C7"/>
+      <stop offset="55%" stop-color="#22A6B3"/>
+      <stop offset="100%" stop-color="#38B88C"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A7BB8"/>
+      <stop offset="60%" stop-color="#22A1B8"/>
+      <stop offset="100%" stop-color="#36B38E"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14, 10)">
+    <path d="M 105.0,152.0 L 152.0,152.0 L 182.0,82.0 L 222.0,182.0 L 252.0,110.0 L 268.0,152.0" fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 185.0,162.0 L 210.0,225.0 L 252.0,122.0 L 257.9,141.0" fill="none" stroke="url(#g2)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="204" y1="152" x2="216" y2="152" stroke="#22A6B3" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

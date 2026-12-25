@@ -1,0 +1,65 @@
+name: Device report
+description: Report another scope model or firmware (paste the small manifest of `opentrace dump-system --manifest-only`)
+title: "[device] <model>, firmware <version>"
+labels: ["device-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please read [CONTRIBUTING-DEVICES.md](../blob/main/docs/CONTRIBUTING-DEVICES.md) first.
+        **Do not attach the large archive here**: it contains the manufacturer's files. Paste only the small manifest; offer the archive below.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: As printed on the scope (front panel or back), for example "DSO5072P".
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware (software) version
+      description: The software version shown in the scope's system information.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system of the PC
+      options: [Linux, Windows, macOS, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: link
+    attributes:
+      label: Link state
+      description: Which program ran on the scope while you made the dump (the command prints it as "link:").
+      options:
+        - Fast link (OpenTrace firmware running)
+        - Original program's shell (slow)
+        - I do not know
+        - The scope could not be reached
+    validations:
+      required: true
+  - type: textarea
+    id: manifest
+    attributes:
+      label: Manifest
+      description: The content of `opentrace-system-<type>-<hash>.manifest.json` (a few KB). Read it before you paste it.
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: archive
+    attributes:
+      label: The large archive
+      options:
+        - I can offer it on request (a maintainer will tell me where to send it)
+        - I will not share it
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: What the scope has or lacks (SD slot, Ethernet, USB host ...), what you saw, what did not work.

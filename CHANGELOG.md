@@ -1,0 +1,28 @@
+# Changelog
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), the version numbers follow [Semantic Versioning](https://semver.org/).
+
+## [0.1.0]
+
+First public release. **Experimental**: tested on a single Hantek DSO5072P (original software 3.40.0), use it at your own risk (see the README).
+
+### Features
+- Firmware for the Hantek DSO5072P (`otd`) with a PC simulation of the FPGA and screen for tests.
+- Calm measurements: cards per channel with settling and outlier rejection, STOP and SINGLE measurements, cursors, 512-record history with search, reference curves, mask test, math channel, filters, spectrum with peak table and THD, 10-minute trend.
+- AUTO mode in three levels (layout, setup, detect) with annotations and key-fact cards; the front panel always takes over.
+- Recognition and decoding of UART, I2C, SPI, CAN, CAN FD, LIN, Modbus RTU, DMX512, WS2812 and 1-Wire, with a bit-accurate bus view, search, stop at hit and golden-bus comparison.
+- Hardware triggers (edge, pulse width, timeout) and software triggers (glitch, runt, wider/narrower, edge count) with stop-on-match.
+- Python library and command line `opentrace` with a built-in simulator, long-record bus decoding, recording and a redacted diagnosis report.
+- MCP server (`python3 -m opentrace mcp`) for AI assistants, with writes through the guarded paths.
+- Web workbench (WebUSB, no backend) with a snapping widget workspace and a simulator.
+- Installer for Linux, macOS and Windows with a way back to the original program, and release archives.
+- Pairing for the shell command of the link: `otd` runs raw shell commands only for a PC that was paired once with a press of the blinking MATH key at the scope (random 128 bit token, only its SHA-256 on the scope, 8 PCs, menu entries PAIRED CLIENTS and REVOKE ALL; `opentrace pair`, `opentrace pairings`).
+- Horizontal position and zoom window (Experimental, display only): the HORIZONTAL POSITION knob moves the 3200-sample window over the 4064-sample record (-2.2 .. +2.1 divisions), the knob press centres it, a zoom of x1 .. x32 narrows it. The trigger marker, the mini-map, the cursors, the traces and the footer card follow; the position stays the same in time when the time base changes. Link command `0x77` ops 5 / 6 / 7, `Scope.set_horizontal_position` / `horizontal_info` / `reset_horizontal_position`, CLI `opentrace horizontal`, MCP `set_horizontal_position` / `get_horizontal_position`, the **Horizontal** widget of the web workbench with the simulator. The knob still walks through the stored records on the History pages and while a stored record is shown. A true trigger delay is not part of it.
+- Trigger hold-off (Experimental): 100 ns .. 10 s in steps of 10 ns (default 500 ns) on the trigger page (HOLDOFF - / +), in `CONFIG` (offset 37), `Scope.set_holdoff`, `set_trigger(holdoff_ns=..)`, MCP `set_trigger` `holdoff_ms`, CLI `trigger --holdoff-ms` and the web Horizontal widget; it writes the trigger hold-off registers only.
+- Time base, trigger type and parameters, level, slope, mode, hold-off, horizontal position and zoom are kept in `settings.cfg` and restored at start (the `-t` argument still wins for the time base; the mode is always RUN).
+- The screen of the scope as a picture on the PC (Experimental): link command `0x66` now answers on the scope with the picture that SAVE TO USB composes from the back buffer (menus, cards, overlays and traces; never `/dev/fb0`), frozen at offset 0 and read in pieces of at most 60000 bytes, optionally run-length coded (about 13 % of 768000 bytes). `Scope.screen()`, `opentrace screenshot out.png`, MCP tool `screenshot`, and the **Front panel** widget of the web workbench shows it live (0.5 / 1 / 2 per second, only while visible, Pause, Save screenshot; no key press is made up from a click in the picture). Not yet tried on the real scope.
+- Device profiles (Experimental): OpenTrace writes to the hardware only of a unit that matches a profile in `profiles/` (today: the DSO5072P, marked experimental; other models are listed as `unknown`). The installer (`install.py`, `install.sh`, `install.ps1` and the Install tab of the web app) first reads the scope with read-only commands (board, kernel, version of the original program, type name, FPGA design, FPGA file size and md5, four EEPROM options, calibration file size, display) and stops with a message when no profile fits: nothing is uploaded, the original program keeps running, exit status 3. `--force` releases only a known board with an unknown variant, never an unknown board; `--identify` only reports. The matching profile goes to `/own/profile.json` before `otd`.
+- The firmware checks the profile at every start (`otd -P` checks and exits): a unit that differs runs read-only (FPGA mapped read-only, no register, relay, divider, VGA, position DAC, LED or backlight write; `-K` refused; link writes answer `PROFILE_LOCKED`), a board it does not know is not even opened (only the link answers). The boot script asks `otd -P` first and leaves the original program running unless the answer is "matches". STATUS (0x71, now 318 bytes) carries the profile state at offset 312, `0x6e` op 41 the details, `opentrace profile` (and `--report` for the report template), the Status widget and a banner of the web app show it, and `docs/CONTRIBUTING-DEVICES.md` says how to get another model supported. Tested with simulated foreign devices only, not on a real scope.
+- Continuous integration: ARM and host builds, AddressSanitizer fuzzing, web tests, link and publish checks, coverage and badges ([`docs/ci.md`](docs/ci.md)).
+
+[0.1.0]: https://github.com/tombueng/opentrace/releases/tag/v0.1.0

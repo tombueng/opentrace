@@ -1,0 +1,205 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  firmware:
+    name: Firmware (ARM) and UI assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install toolchain and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-linux-gnueabi binutils-arm-linux-gnueabi make fonts-inter fonts-firacode
+          python -m pip install pillow numpy
+      - name: Build firmware and UI assets
+        run: scripts/ci.sh firmware
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          retention-days: 14
+          path: |
+            target/otd/otd
+            target/otdog
+            target/ownd
+            ui_build/bg.raw
+            ui_build/font.bin
+
+  host-tests:
+    name: Host simulation and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc make fonts-inter fonts-firacode gcc-arm-linux-gnueabi binutils-arm-linux-gnueabi qemu-user libusb-1.0-0
+          python -m pip install -r tools/requirements.txt pytest pytest-xdist pytest-timeout
+      - name: Build the host simulation and run the tests
+        env:
+          PYTEST_ARGS: -n auto --timeout=300
+        run: scripts/ci.sh host
+
+  asan:
+    name: AddressSanitizer build and robustness tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc make fonts-inter fonts-firacode gcc-arm-linux-gnueabi binutils-arm-linux-gnueabi qemu-user
+          python -m pip install -r tools/requirements.txt pytest pytest-xdist pytest-timeout
+      - name: Sanitizer builds and tests
+        env:
+          PYTEST_ARGS: -n auto --timeout=300
+        run: scripts/ci.sh asan
+
+  coverage:
+    name: Coverage and badges
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [host-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc make fonts-inter fonts-firacode gcc-arm-linux-gnueabi binutils-arm-linux-gnueabi qemu-user libusb-1.0-0
+          python -m pip install -r tools/requirements.txt pytest pytest-xdist pytest-timeout pytest-cov
+      - name: Firmware for the size badge
+        run: make -C target/otd arm
+      - name: Measure coverage and write the badge files
+        run: scripts/ci.sh coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          retention-days: 14
+          path: |
+            tools/work/coverage/summary.json
+            tools/work/badges/*.json
+      - name: Publish the badge files to the branch "badges"
+        run: scripts/ci.sh badges-push
+
+  web:
+    name: Web tests, link check, publish check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: scripts/ci.sh web
+
+  installers:
+    name: Installer scripts (syntax and dry run)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install.py --help and --uninstall --dry-run
+        run: |
+          python tools/install.py --help
+          python tools/install.py --uninstall --dry-run
+      - name: install.sh syntax (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: |
+          bash -n install.sh
+          ./install.sh --help
+      - name: install.ps1 syntax (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $errs = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD/install.ps1", [ref]$null, [ref]$errs)
+          if ($errs) { $errs | Format-List; exit 1 }
+          Get-Help ./install.ps1 | Out-Null
+
+  package:
+    name: Release archives
+    needs: [firmware, host-tests, asan, web, installers]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: .
+      - name: Build the archives
+        run: |
+          chmod +x target/otd/otd target/otdog target/ownd
+          VERSION_ARG="$(cat VERSION)"
+          case "$GITHUB_REF" in refs/tags/v*) VERSION_ARG="${GITHUB_REF_NAME#v}";; esac
+          scripts/ci.sh package "$VERSION_ARG"
+          (cd dist && sha256sum opentrace-*.tar.gz opentrace-*.zip > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opentrace-release
+          path: |
+            dist/opentrace-*
+            dist/SHA256SUMS
+      - name: Attach to the GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/opentrace-*.tar.gz
+            dist/opentrace-*.zip
+            dist/SHA256SUMS
+          body_path: .github/release-body.md
+          generate_release_notes: true
+          prerelease: ${{ startsWith(github.ref_name, 'v0.') }}

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#0F141A"/>
+  <defs>
+    <linearGradient id="traceGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E88C7"/>
+      <stop offset="55%" stop-color="#22A6B3"/>
+      <stop offset="100%" stop-color="#38B88C"/>
+    </linearGradient>
+    <linearGradient id="traceGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A7BB8"/>
+      <stop offset="60%" stop-color="#22A1B8"/>
+      <stop offset="100%" stop-color="#36B38E"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14, 10)">
+  <g id="opentrace-icon">
+    <!-- Primary Upper/Left Waveform Trace -->
+    <path d="M 105 152 L 152 152 L 182 82 L 222 182 L 252 110 L 268 152"
+          fill="none" stroke="url(#traceGrad1)" stroke-width="12"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Secondary Lower/Right Waveform Trace -->
+    <path d="M 185 162 L 210 225 L 252 122 L 284 225 L 304 185"
+          fill="none" stroke="url(#traceGrad2)" stroke-width="12"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Trigger Axis Tick -->
+    <line x1="204" y1="152" x2="216" y2="152" stroke="#22A6B3" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Oscilloscope Probe / Stylus -->
+    <g id="probe-tool" transform="translate(344, 130) rotate(-45)">
+      <polygon points="-46,0 -28,-8 -28,8" fill="none" stroke="#E6EDF3" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect x="-28" y="-8" width="34" height="16" rx="2" fill="none" stroke="#E6EDF3" stroke-width="4.5"/>
+      <circle cx="-16" cy="0" r="2.5" fill="#E6EDF3"/>
+      <rect x="6" y="-13" width="6" height="26" rx="2" fill="#E6EDF3"/>
+      <rect x="14" y="-8" width="44" height="16" rx="4" fill="#E6EDF3"/>
+    </g>
+
+    <!-- Dual Signal / Window UI Icons -->
+    <g id="signal-windows" transform="translate(318, 178)">
+      <rect x="20" y="0" width="38" height="28" rx="2" fill="#0F141A" stroke="#E6EDF3" stroke-width="4"/>
+      <line x1="20" y1="8" x2="58" y2="8" stroke="#E6EDF3" stroke-width="3"/>
+      <circle cx="48" cy="4" r="1.5" fill="#E6EDF3"/>
+      <circle cx="53" cy="4" r="1.5" fill="#E6EDF3"/>
+
+      <rect x="0" y="14" width="42" height="30" rx="2" fill="#0F141A" stroke="#E6EDF3" stroke-width="4.5"/>
+      <line x1="0" y1="22" x2="42" y2="22" stroke="#E6EDF3" stroke-width="3.5"/>
+      <line x1="9" y1="30" x2="17" y2="38" stroke="#E6EDF3" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="16" y1="28" x2="23" y2="35" stroke="#E6EDF3" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="26,28 34,28 30,35" fill="#E6EDF3"/>
+    </g>
+  </g>
+  </g>
+  <g id="wordmark-open">
+    <path d="M 164.1016,290 H 166.06 A 23.500799999999998,23.500799999999998 0 0 1 189.5608,313.5008 V 334.4992 A 23.500799999999998,23.500799999999998 0 0 1 166.06,358 H 164.1016 A 23.500799999999998,23.500799999999998 0 0 1 140.6008,334.4992 V 313.5008 A 23.500799999999998,23.500799999999998 0 0 1 164.1016,290 Z M 164.1016,303.5 H 166.06 A 10.000799999999998,10.000799999999998 0 0 1 176.0608,313.5008 V 334.4992 A 10.000799999999998,10.000799999999998 0 0 1 166.06,344.5 H 164.1016 A 10.000799999999998,10.000799999999998 0 0 1 154.1008,334.4992 V 313.5008 A 10.000799999999998,10.000799999999998 0 0 1 164.1016,303.5 Z" fill="#E6EDF3" fill-rule="evenodd"/>
+    <path d="M 200.5608,290 H 230.48080000000002 A 19.040000000000003,19.040000000000003 0 0 1 249.5208,309.04 A 19.040000000000003,19.040000000000003 0 0 1 230.48080000000002,328.08 H 214.0608 V 358 H 200.5608 Z M 214.0608,303.5 V 314.58 H 230.48080000000002 A 5.540000000000003,5.540000000000003 0 0 0 236.0208,309.04 A 5.540000000000003,5.540000000000003 0 0 0 230.48080000000002,303.5 Z" fill="#E6EDF3" fill-rule="evenodd"/>
+    <path d="M 260.5208,290 H 309.4808 V 303.5 H 274.0208 V 317.25 H 300.668 V 330.75 H 274.0208 V 344.5 H 309.4808 V 358 H 260.5208 Z" fill="#E6EDF3"/>
+    <path d="M 320.4808,290 H 336.00579999999997 L 357.8992,339.775 V 290 H 371.3992 V 358 H 355.87420000000003 L 333.9808,308.225 V 358 H 320.4808 Z" fill="#E6EDF3"/>
+  </g>
+  <g id="wordmark-trace">
+    <path d="M 128.568,372 H 170.04000000000002 V 384.0 H 155.304 V 432 H 143.304 V 384.0 H 128.568 Z" fill="#2699DC"/>
+    <path d="M 179.54,372 H 206.53999999999996 A 16.200000000000003,16.200000000000003 0 0 1 222.73999999999998,388.2 A 16.200000000000003,16.200000000000003 0 0 1 211.07599999999996,403.104 L 222.73999999999998,432 H 208.57999999999998 L 202.868,404.4 H 191.54 V 432 H 179.54 Z M 191.54,384.0 V 392.4 H 206.53999999999996 A 4.200000000000003,4.200000000000003 0 0 0 210.73999999999998,388.2 A 4.200000000000003,4.200000000000003 0 0 0 206.53999999999996,384.0 Z" fill="#2699DC" fill-rule="evenodd"/>
+    <path d="M 248.53599999999997,372 H 261.736 L 278.032,432 H 265.072 L 265.07199999999995,432 L 260.95071999999993,421.2 H 249.32127999999997 L 245.19999999999996,432 H 232.23999999999998 Z M 255.13599999999997,389.4 L 253.90048,409.2 H 256.37152 Z" fill="#2699DC" fill-rule="evenodd"/>
+    <path d="M 325.68,382.72 A 21.60,30.00 0 1 0 325.68,421.28 L 316.49,413.57 A 9.60,18.00 0 1 1 316.49,390.43 Z" fill="#2699DC"/>
+    <path d="M 340.23199999999997,372 H 383.43199999999996 V 384.0 H 352.23199999999997 V 396.0 H 375.65599999999995 V 408.0 H 352.23199999999997 V 420.0 H 383.43199999999996 V 432 H 340.23199999999997 Z" fill="#2699DC"/>
+  </g>
+</svg>

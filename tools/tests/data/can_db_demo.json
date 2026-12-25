@@ -1,0 +1,13 @@
+{
+  "messages": {
+    "0x100": {"name": "ENGINE_STATUS", "signals": [
+      {"name": "counter", "start": 0, "length": 8, "byte_order": "little"},
+      {"name": "rpm", "start": 8, "length": 16, "byte_order": "little", "factor": 0.25, "offset": 0, "unit": "rpm"},
+      {"name": "temp", "start": 24, "length": 8, "byte_order": "little", "factor": 1, "offset": -40, "unit": "degC"}]},
+    "0x101": {"name": "BRAKE", "signals": [
+      {"name": "pressure", "start": 8, "length": 8, "byte_order": "little", "factor": 0.5, "unit": "bar"},
+      {"name": "state", "start": 16, "length": 2, "byte_order": "little", "values": {"0": "released", "2": "applied"}}]},
+    "0x18FF50E5x": {"name": "BMS_PACK", "signals": [
+      {"name": "voltage", "start": 0, "length": 16, "byte_order": "big", "factor": 0.1, "unit": "V"}]}
+  }
+}

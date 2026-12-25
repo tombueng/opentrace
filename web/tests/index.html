@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>OpenTrace Web tests</title>
+<style>body{font:14px system-ui;background:#14171c;color:#e4e8ee;padding:16px}.p{color:#4cc38a}.f{color:#ef6b6b}pre{white-space:pre-wrap}</style></head>
+<body><h1>OpenTrace Web tests</h1><div id="sum">running...</div><pre id="out"></pre>
+<script type="module">
+import { runAll } from './suite.js';
+const out = document.getElementById('out');
+const res = await runAll((r) => { const d = document.createElement('div'); d.className = r.ok ? 'p' : 'f'; d.textContent = `${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.ok ? '' : ' - ' + r.error}`; out.append(d); });
+document.getElementById('sum').textContent = `${res.pass}/${res.total} passed${res.fail ? `, ${res.fail} FAILED` : ''}`;
+document.title = res.fail ? 'FAIL' : 'PASS';
+</script></body></html>

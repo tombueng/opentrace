@@ -1,0 +1,23 @@
+{
+  "schema": "opentrace-profile/1",
+  "id": "dso5072p",
+  "name": "DSO5072P",
+  "support": "experimental",
+  "summary": "The only unit OpenTrace was developed and tested on. Everything marked experimental: it works on that unit, nothing else is promised.",
+  "verified_on_device": true,
+  "analog_writes": "gated",
+  "platform": {
+    "cpu_hardware": "SMDK2416",
+    "cpu_processor_prefix": "ARM926EJ-S",
+    "kernel_release_prefix": "3.2."
+  },
+  "match": {
+    "dst_type": "dst1202b",
+    "soft_version": "3.40.0(130717.0)",
+    "fpga_design": "0x8103",
+    "eeprom": { "pcb": "100", "lcd": "0", "front": "0", "buf": "2" },
+    "rbf": { "size": 149738, "md5": "d8529f881035df716a76a92a2b723c7a", "sha256": "ba8d3c321d328050f4e4e5e4e9cca24a6c5584e24c5a0c943b5f68ba92fa8763" },
+    "calibration_size": 35360,
+    "display": { "width": 800, "height": 480, "bits_per_pixel": 16 }
+  }
+}

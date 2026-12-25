@@ -1,0 +1,10 @@
+# Hantek DSO5000P (049f:505a, rear USB device port): access without root for the PC tools and for the web app (WebUSB in Chrome / Edge).
+# Installed by install.sh (sudo cp tools/70-hantek-dso.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger).
+#
+# 1. The logged-in user may open the device node.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="049f", ATTR{idProduct}=="505a", MODE="0660", TAG+="uaccess"
+# 2. The kernel driver cdc_subset (USB network card) binds interface 0 and would make a browser's claimInterface() fail.
+#    Release the interface as soon as the driver has bound to it. Other devices that use cdc_subset are not touched.
+ACTION=="bind", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", DRIVER=="cdc_subset", ATTRS{idVendor}=="049f", ATTRS{idProduct}=="505a", RUN+="/bin/sh -c 'echo -n %k > /sys/bus/usb/drivers/cdc_subset/unbind'"
+# 3. NetworkManager must not manage the network interface the driver may have created before the unbind.
+SUBSYSTEM=="net", ATTRS{idVendor}=="049f", ATTRS{idProduct}=="505a", ENV{NM_UNMANAGED}="1"

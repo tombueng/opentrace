@@ -1,0 +1,27 @@
+/* Pairing section (js/pairingui.js) */
+.pairing { border:1px solid var(--line); border-radius:8px; padding:.7rem .95rem .8rem; margin:.8rem 0; background:var(--panel2); max-width:760px; }
+.pairing .pr-head { display:flex; align-items:center; gap:.6rem; } .pairing .pr-head h3 { margin:0; }
+.pairing .win-spacer { flex:1; }
+.pairing .pr-why, .pairing .pr-info { margin:.35rem 0; } .pairing .pr-info { font-size:.93rem; }
+.pairing .pr-actions { display:flex; flex-wrap:wrap; gap:.5rem .8rem; align-items:flex-end; margin:.5rem 0; }
+.pairing .pr-lab { display:flex; flex-direction:column; gap:.15rem; font-size:.87rem; } .pairing .pr-label { width:15rem; }
+.pairing .pr-ask { margin:.7rem 0; padding:.85rem 1rem; border:2px solid var(--warn); border-radius:8px; background:color-mix(in srgb, var(--warn) 10%, var(--panel)); }
+.pairing .pr-ask-title { font-size:1.35rem; font-weight:700; line-height:1.25; margin-bottom:.55rem; }
+.pairing .pr-ask-row { display:flex; align-items:center; gap:.9rem; flex-wrap:wrap; margin:.35rem 0; }
+.pairing .pr-key { font:700 1.5rem/1 ui-monospace, Menlo, Consolas, monospace; padding:.45rem 1.1rem; border-radius:6px; background:#f0b429; color:#1a1300; border:2px solid #ffd77a; letter-spacing:.08em; box-shadow:0 0 0 0 rgba(240,180,41,.7); animation:pr-blink 1.2s steps(1,end) infinite; }
+@keyframes pr-blink { 0%,49% { box-shadow:0 0 14px 3px rgba(240,180,41,.85); } 50%,100% { box-shadow:none; opacity:.72; } }
+@media (prefers-reduced-motion: reduce) { .pairing .pr-key { animation:none; } }
+.pairing .pr-ask-sub { flex:1; min-width:14rem; font-size:.95rem; }
+.pairing .pr-bar { flex:1; min-width:10rem; height:.7rem; border-radius:99px; background:var(--field); border:1px solid var(--line); overflow:hidden; }
+.pairing .pr-bar i { display:block; height:100%; width:0; background:var(--warn); transition:width .45s linear; }
+.pairing .pr-secs { min-width:4.5rem; font-variant-numeric:tabular-nums; color:var(--mute); }
+.pairing .pr-result { margin:.6rem 0; padding:.5rem .8rem; border-left:4px solid var(--acc); border-radius:4px; background:color-mix(in srgb, var(--acc) 10%, var(--panel)); }
+.pairing .pr-result.ok { border-color:var(--ok); background:color-mix(in srgb, var(--ok) 12%, var(--panel)); }
+.pairing .pr-result.bad { border-color:var(--bad); background:color-mix(in srgb, var(--bad) 13%, var(--panel)); }
+.pairing .pr-result ul { margin:.25rem 0 0 1.2rem; padding:0; }
+.pairing h5 { margin:.7rem 0 .2rem; font-size:.93rem; }
+.pairing .pr-clients { list-style:none; margin:0; padding:0; } .pairing .pr-clients li { display:flex; gap:.7rem; align-items:center; padding:.22rem 0; border-bottom:1px solid var(--line); font-size:.93rem; }
+.pairing .pr-clients .pr-c-label { font-weight:600; min-width:10rem; }
+.pairing .pr-sim { margin-top:.7rem; padding:.5rem .7rem; border:1px dashed var(--warn); border-radius:6px; } .pairing .pr-sim-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.3rem; }
+.pairing .pr-sim-allow { background:color-mix(in srgb, var(--warn) 30%, var(--btn)); }
+.pairing-widget { padding:.4rem; overflow:auto; height:100%; } .pairing-widget .pairing { margin:0; max-width:none; border:0; background:transparent; padding:.2rem; }

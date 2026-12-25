@@ -1,0 +1,11 @@
+{
+  "schema": "opentrace-profile/1",
+  "id": "dso5102p",
+  "name": "DSO5102P",
+  "support": "unknown",
+  "summary": "Reported by users, never seen by this project. Nothing is known about its hardware; OpenTrace does not write to it. Send a report to change that (docs/CONTRIBUTING-DEVICES.md).",
+  "verified_on_device": false,
+  "analog_writes": "never",
+  "platform": null,
+  "match": { "dst_type": "dst1102b" }
+}

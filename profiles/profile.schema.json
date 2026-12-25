@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenTrace device profile (experimental)",
+  "description": "One file per scope model. The installer and the firmware compare what they read from the scope with `match`; every difference means: do not write. Values are only filled in for a model after someone with that model has sent a report (docs/CONTRIBUTING-DEVICES.md).",
+  "type": "object",
+  "required": ["schema", "id", "name", "support", "match"],
+  "properties": {
+    "schema": { "const": "opentrace-profile/1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$" },
+    "name": { "type": "string", "maxLength": 40 },
+    "support": { "enum": ["supported", "experimental", "unknown"], "description": "unknown: only a name, nothing may be written" },
+    "summary": { "type": "string" },
+    "verified_on_device": { "type": "boolean" },
+    "analog_writes": { "enum": ["never", "gated"], "description": "gated: the existing analog gates (analog.enable, -K) still apply; never: the firmware refuses every analog write" },
+    "platform": {
+      "type": ["object", "null"],
+      "description": "what the board has to look like before the model is looked at; null for a name-only entry",
+      "properties": {
+        "cpu_hardware": { "type": "string" },
+        "cpu_processor_prefix": { "type": "string" },
+        "kernel_release_prefix": { "type": "string" }
+      },
+      "required": ["cpu_hardware", "kernel_release_prefix"]
+    },
+    "match": {
+      "type": "object",
+      "description": "every given field must be equal to what is read from the scope; a field that cannot be read counts as a difference",
+      "properties": {
+        "dst_type": { "type": "string" },
+        "soft_version": { "type": "string" },
+        "fpga_design": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" },
+        "eeprom": { "type": "object", "additionalProperties": { "type": "string" } },
+        "rbf": { "type": "object", "description": "the FPGA configuration file: the installer compares size and md5, the firmware size and sha256", "properties": { "size": { "type": "integer" }, "md5": { "type": "string", "pattern": "^[0-9a-f]{32}$" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } } },
+        "calibration_size": { "type": "integer" },
+        "display": { "type": "object", "properties": { "width": { "type": "integer" }, "height": { "type": "integer" }, "bits_per_pixel": { "type": "integer" } } }
+      }
+    }
+  },
+  "additionalProperties": true
+}

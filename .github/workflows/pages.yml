@@ -1,0 +1,39 @@
+# Publishes the web workbench (web/) on GitHub Pages: https://<owner>.github.io/<repo>/
+# Switched off until the repository is public (Pages is not available for private repositories on a free account, and a Pages site is public).
+# To activate: make the repository public, enable Settings > Pages > Source: GitHub Actions, then set the repository variable PAGES_ENABLED=true.
+name: Pages
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    if: ${{ vars.PAGES_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Web tests
+        run: node web/tests/run.mjs
+      - name: Assemble the site (the app without tests and Linux udev files)
+        run: |
+          mkdir _site
+          rsync -a --exclude tests --exclude udev web/ _site/
+          touch _site/.nojekyll
+          python3 tools/stamp_web.py _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

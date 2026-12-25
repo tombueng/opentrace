@@ -1,0 +1,11 @@
+# PC-side tools (install.py, ownctl.py, tbtrig.py, ...)
+pyusb>=1.2
+# libusb itself for Windows and macOS (Linux uses the system libusb-1.0)
+libusb-package; sys_platform == "win32" or sys_platform == "darwin"
+numpy
+# only for tools/ui_assets.py (baking the UI assets)
+pillow
+# only for tools/bussim.py (ESP32 bus simulator over a serial port)
+pyserial
+# only for the display tests (tools/e2e)
+opencv-python-headless

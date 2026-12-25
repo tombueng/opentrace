@@ -1,0 +1,287 @@
+{
+ "comment": "Shared by tools/tests/test_profile.py and web/tests/profile_tests.js: what the read-only commands of opentrace/profile.py answer (base) and what the decision has to be for each patched answer.",
+ "base": {
+  "sys_inf": "[DST type]dst1202b\n[soft version]3.40.0(130717.0)\n[fpga version]0xffff8103\n[start time]54\n[update time]0\n",
+  "dst_files": "/dst1202b\n",
+  "proc_version": "Linux version 3.2.35 (builder@host) (gcc version 4.4.1) #4 PREEMPT Thu Mar 7 13:04:46 CST 2013\n",
+  "cpu": "Processor\t: ARM926EJ-S rev 5 (v5l)\nHardware\t: SMDK2416\n",
+  "eeprom": "[pcb]100\n[lcd]0\n[front]0\n[buf]2\n",
+  "rbf_size": "149738 /dn.rbf\n",
+  "rbf_md5": "d8529f881035df716a76a92a2b723c7a  /dn.rbf\n",
+  "cal_size": "35360 /param/sav/chk1kb_091023\n",
+  "fb": "800,480\n16\n"
+ },
+ "cases": [
+  {
+   "name": "our unit",
+   "patch": {},
+   "verdict": "match",
+   "differs": [],
+   "unreadable": []
+  },
+  {
+   "name": "FPGA design 0x8108",
+   "patch": {
+    "sys_inf": "[DST type]dst1202b\n[soft version]3.40.0(130717.0)\n[fpga version]0xffff8108\n[start time]54\n[update time]0\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "FPGA design"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "FPGA design 0x83e8",
+   "patch": {
+    "sys_inf": "[DST type]dst1202b\n[soft version]3.40.0(130717.0)\n[fpga version]0xffff83e8\n[start time]54\n[update time]0\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "FPGA design"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "newer software",
+   "patch": {
+    "sys_inf": "[DST type]dst1202b\n[soft version]3.40.0(210225)\n[fpga version]0xffff8103\n[start time]54\n[update time]0\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "software version"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "lcd 1",
+   "patch": {
+    "eeprom": "[pcb]100\n[lcd]1\n[front]0\n[buf]2\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "EEPROM option lcd"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "front 1",
+   "patch": {
+    "eeprom": "[pcb]100\n[lcd]0\n[front]1\n[buf]2\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "EEPROM option front"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "buf 3",
+   "patch": {
+    "eeprom": "[pcb]100\n[lcd]0\n[front]0\n[buf]3\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "EEPROM option buf"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "pcb 101",
+   "patch": {
+    "eeprom": "[pcb]101\n[lcd]0\n[front]0\n[buf]2\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "EEPROM option pcb"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "display 640x480 8 bit",
+   "patch": {
+    "fb": "640,480\n8\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "display width",
+    "display bits per pixel"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "FPGA file other size",
+   "patch": {
+    "rbf_size": "150000 /dn.rbf\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "FPGA file size"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "FPGA file other md5",
+   "patch": {
+    "rbf_md5": "00000000000000000000000000000000  /dn.rbf\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "FPGA file md5"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "calibration file other size",
+   "patch": {
+    "cal_size": "1024 /param/sav/chk1kb_091023\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "calibration file size"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "calibration file missing",
+   "patch": {
+    "cal_size": "wc: /param/sav/chk1kb_091023: No such file or directory\n"
+   },
+   "verdict": "variant",
+   "differs": [],
+   "unreadable": [
+    "calibration file size"
+   ]
+  },
+  {
+   "name": "i2c.log missing",
+   "patch": {
+    "eeprom": "grep: /i2c.log: No such file or directory\n"
+   },
+   "verdict": "variant",
+   "differs": [],
+   "unreadable": [
+    "EEPROM option pcb",
+    "EEPROM option lcd",
+    "EEPROM option front",
+    "EEPROM option buf"
+   ]
+  },
+  {
+   "name": "FPGA file missing",
+   "patch": {
+    "rbf_size": "wc: /dn.rbf: No such file or directory\n",
+    "rbf_md5": "md5sum: /dn.rbf: No such file or directory\n"
+   },
+   "verdict": "variant",
+   "differs": [],
+   "unreadable": [
+    "FPGA file size",
+    "FPGA file md5"
+   ]
+  },
+  {
+   "name": "DSO5102P type name, other values",
+   "patch": {
+    "sys_inf": "[DST type]dst1102b\n[soft version]3.40.0(130717.0)\n[fpga version]0xffff8103\n[start time]54\n[update time]0\n",
+    "dst_files": "/dst1102b\n",
+    "eeprom": "[pcb]1010\n[lcd]0\n[front]0\n[buf]2\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "DST type",
+    "EEPROM option pcb"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "type file and sys.inf disagree",
+   "patch": {
+    "dst_files": "/dst1102b\n"
+   },
+   "verdict": "variant",
+   "differs": [
+    "type file in the root directory"
+   ],
+   "unreadable": []
+  },
+  {
+   "name": "sys.inf missing",
+   "patch": {
+    "sys_inf": "cat: can't open '/sys.inf': No such file or directory\n"
+   },
+   "verdict": "platform",
+   "differs": [],
+   "unreadable": []
+  },
+  {
+   "name": "other board",
+   "patch": {
+    "cpu": "Processor\t: ARMv7 Processor rev 3 (v7l)\nHardware\t: BCM2711\n"
+   },
+   "verdict": "platform",
+   "differs": [],
+   "unreadable": []
+  },
+  {
+   "name": "other kernel",
+   "patch": {
+    "proc_version": "Linux version 4.19.97 (x@y) #1 SMP\n"
+   },
+   "verdict": "platform",
+   "differs": [],
+   "unreadable": []
+  },
+  {
+   "name": "old kernel 2.6.30",
+   "patch": {
+    "proc_version": "Linux version 2.6.30.4 (x@y) #1 PREEMPT\n"
+   },
+   "verdict": "platform",
+   "differs": [],
+   "unreadable": []
+  },
+  {
+   "name": "nothing readable",
+   "patch": {
+    "sys_inf": null,
+    "dst_files": null,
+    "proc_version": null,
+    "cpu": null,
+    "eeprom": null,
+    "rbf_size": null,
+    "rbf_md5": null,
+    "cal_size": null,
+    "fb": null
+   },
+   "verdict": "platform",
+   "differs": [],
+   "unreadable": []
+  },
+  {
+   "name": "garbage everywhere",
+   "patch": {
+    "sys_inf": "\u0000\u0001garbage\u00ff",
+    "dst_files": "\u0000\u0001garbage\u00ff",
+    "proc_version": "\u0000\u0001garbage\u00ff",
+    "cpu": "\u0000\u0001garbage\u00ff",
+    "eeprom": "\u0000\u0001garbage\u00ff",
+    "rbf_size": "\u0000\u0001garbage\u00ff",
+    "rbf_md5": "\u0000\u0001garbage\u00ff",
+    "cal_size": "\u0000\u0001garbage\u00ff",
+    "fb": "\u0000\u0001garbage\u00ff"
+   },
+   "verdict": "platform",
+   "differs": [],
+   "unreadable": []
+  },
+  {
+   "name": "no CPU information",
+   "patch": {
+    "cpu": null
+   },
+   "verdict": "platform",
+   "differs": [],
+   "unreadable": []
+  }
+ ]
+}

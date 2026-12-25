@@ -1,0 +1,104 @@
+# GitLab CI: same steps as .github/workflows/ci.yml, all through scripts/ci.sh
+stages: [build, test, package]
+
+default:
+  image: ubuntu:24.04
+  timeout: 45 minutes
+  interruptible: true
+
+variables:
+  DEBIAN_FRONTEND: noninteractive
+  PIP_BREAK_SYSTEM_PACKAGES: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG =~ /^v/
+
+.apt-python: &apt-python
+  - apt-get update -qq
+  - apt-get install -y -qq --no-install-recommends ca-certificates python3 python3-pip make gcc
+
+firmware:
+  stage: build
+  timeout: 20 minutes
+  before_script:
+    - *apt-python
+    - apt-get install -y -qq --no-install-recommends gcc-arm-linux-gnueabi binutils-arm-linux-gnueabi fonts-inter fonts-firacode
+    - python3 -m pip install -q pillow numpy
+  script:
+    - scripts/ci.sh firmware
+  artifacts:
+    name: firmware
+    expire_in: 2 weeks
+    paths:
+      - target/otd/otd
+      - target/otdog
+      - target/ownd
+      - ui_build/bg.raw
+      - ui_build/font.bin
+
+host-tests:
+  stage: test
+  timeout: 45 minutes
+  before_script:
+    - *apt-python
+    - apt-get install -y -qq --no-install-recommends fonts-inter fonts-firacode gcc-arm-linux-gnueabi binutils-arm-linux-gnueabi qemu-user libusb-1.0-0
+    - python3 -m pip install -q -r tools/requirements.txt pytest pytest-xdist pytest-timeout
+  variables:
+    PYTEST_ARGS: "-n auto --timeout=300"
+  script:
+    - scripts/ci.sh host
+
+asan:
+  stage: test
+  timeout: 30 minutes
+  before_script:
+    - *apt-python
+    - apt-get install -y -qq --no-install-recommends fonts-inter fonts-firacode gcc-arm-linux-gnueabi binutils-arm-linux-gnueabi qemu-user
+    - python3 -m pip install -q -r tools/requirements.txt pytest pytest-xdist pytest-timeout
+  variables:
+    PYTEST_ARGS: "-n auto --timeout=300"
+  script:
+    - scripts/ci.sh asan
+
+web:
+  stage: test
+  timeout: 10 minutes
+  before_script:
+    - *apt-python
+    - apt-get install -y -qq --no-install-recommends nodejs
+  script:
+    - scripts/ci.sh web
+
+installers:
+  stage: test
+  timeout: 10 minutes
+  before_script:
+    - *apt-python
+  script:
+    - bash -n install.sh
+    - ./install.sh --help
+    - python3 tools/install.py --help
+    - python3 tools/install.py --uninstall --dry-run
+
+package:
+  stage: package
+  timeout: 10 minutes
+  needs: [firmware, host-tests, asan, web, installers]
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends python3
+  script:
+    - chmod +x target/otd/otd target/otdog target/ownd
+    - VERSION_ARG="$(cat VERSION)"
+    - if [ -n "$CI_COMMIT_TAG" ]; then VERSION_ARG="${CI_COMMIT_TAG#v}"; fi
+    - scripts/ci.sh package "$VERSION_ARG"
+  artifacts:
+    name: opentrace-release
+    expire_in: 4 weeks
+    paths:
+      - dist/opentrace-*.tar.gz
+      - dist/opentrace-*.zip

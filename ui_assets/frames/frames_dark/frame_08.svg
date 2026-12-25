@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#0F141A"/>
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E88C7"/>
+      <stop offset="55%" stop-color="#22A6B3"/>
+      <stop offset="100%" stop-color="#38B88C"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A7BB8"/>
+      <stop offset="60%" stop-color="#22A1B8"/>
+      <stop offset="100%" stop-color="#36B38E"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(14, 10)">
+    <path d="M 105.0,152.0 L 152.0,152.0 L 182.0,82.0 L 222.0,182.0 L 252.0,110.0 L 268.0,152.0" fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 185.0,162.0 L 210.0,225.0 L 252.0,122.0 L 284.0,225.0 L 304.0,185.0" fill="none" stroke="url(#g2)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="204" y1="152" x2="216" y2="152" stroke="#22A6B3" stroke-width="10" stroke-linecap="round"/>
+    <g transform="translate(344.0, 130.0) rotate(-45)" opacity="1.00">
+      <polygon points="-46,0 -28,-8 -28,8" fill="none" stroke="#E6EDF3" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect x="-28" y="-8" width="34" height="16" rx="2" fill="none" stroke="#E6EDF3" stroke-width="4.5"/>
+      <circle cx="-16" cy="0" r="2.5" fill="#E6EDF3"/>
+      <rect x="6" y="-13" width="6" height="26" rx="2" fill="#E6EDF3"/>
+      <rect x="14" y="-8" width="44" height="16" rx="4" fill="#E6EDF3"/>
+    </g>
+    <g transform="translate(318, 178)">
+      <g opacity="1.00">
+        <rect x="20" y="0" width="38" height="28" rx="2" fill="#0F141A" stroke="#E6EDF3" stroke-width="4"/>
+        <line x1="20" y1="8" x2="58" y2="8" stroke="#E6EDF3" stroke-width="3"/>
+        <circle cx="48" cy="4" r="1.5" fill="#E6EDF3"/>
+        <circle cx="53" cy="4" r="1.5" fill="#E6EDF3"/>
+      </g>
+      <g opacity="1.00">
+        <rect x="0" y="14" width="42" height="30" rx="2" fill="#0F141A" stroke="#E6EDF3" stroke-width="4.5"/>
+        <line x1="0" y1="22" x2="42" y2="22" stroke="#E6EDF3" stroke-width="3.5"/>
+        <line x1="9" y1="30" x2="17" y2="38" stroke="#E6EDF3" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="16" y1="28" x2="23" y2="35" stroke="#E6EDF3" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="26,28 34,28 30,35" fill="#E6EDF3"/>
+      </g>
+    </g>
+  </g>
+  <g opacity="0.80">
+    <path d="M 164.1,292.8 H 166.1 A 23.5,23.5 0 0 1 189.6,316.3 V 337.3 A 23.5,23.5 0 0 1 166.1,360.8 H 164.1 A 23.5,23.5 0 0 1 140.6,337.3 V 316.3 A 23.5,23.5 0 0 1 164.1,292.8 Z M 164.1,306.3 H 166.1 A 10.0,10.0 0 0 1 176.1,316.3 V 337.3 A 10.0,10.0 0 0 1 166.1,347.3 H 164.1 A 10.0,10.0 0 0 1 154.1,337.3 V 316.3 A 10.0,10.0 0 0 1 164.1,306.3 Z" fill="#E6EDF3" fill-rule="evenodd"/>
+    <path d="M 200.6,292.8 H 230.5 A 19.0,19.0 0 0 1 249.5,311.8 A 19.0,19.0 0 0 1 230.5,330.9 H 214.1 V 360.8 H 200.6 Z M 214.1,306.3 V 317.4 H 230.5 A 5.5,5.5 0 0 0 236.0,311.8 A 5.5,5.5 0 0 0 230.5,306.3 Z" fill="#E6EDF3" fill-rule="evenodd"/>
+    <path d="M 260.5,292.8 H 309.5 V 306.3 H 274.0 V 320.1 H 300.7 V 333.6 H 274.0 V 347.3 H 309.5 V 360.8 H 260.5 Z" fill="#E6EDF3"/>
+    <path d="M 320.5,292.8 H 336.0 L 357.9,342.6 V 292.8 H 371.4 V 360.8 H 355.9 L 334.0,311.0 V 360.8 H 320.5 Z" fill="#E6EDF3"/>
+  </g>
+  <g opacity="0.40">
+    <path d="M 128.6,380.4 H 170.0 V 392.4 H 155.3 V 440.4 H 143.3 V 392.4 H 128.6 Z" fill="#2699DC"/>
+    <path d="M 179.5,380.4 H 206.5 A 16.2,16.2 0 0 1 222.7,396.6 A 16.2,16.2 0 0 1 211.1,411.5 L 222.7,440.4 H 208.6 L 202.9,412.8 H 191.5 V 440.4 H 179.5 Z M 191.5,392.4 V 400.8 H 206.5 A 4.2,4.2 0 0 0 210.7,396.6 A 4.2,4.2 0 0 0 206.5,392.4 Z" fill="#2699DC" fill-rule="evenodd"/>
+    <path d="M 248.5,380.4 H 261.7 L 278.0,440.4 H 265.1 L 265.1,440.4 L 261.0,429.6 H 249.3 L 245.2,440.4 H 232.2 Z M 255.1,397.8 L 253.9,417.6 H 256.4 Z" fill="#2699DC" fill-rule="evenodd"/>
+    <path d="M 325.68,391.12 A 21.60,30.00 0 1 0 325.68,429.68 L 316.49,421.97 A 9.60,18.00 0 1 1 316.49,398.83 Z" fill="#2699DC"/>
+    <path d="M 340.2,380.4 H 383.4 V 392.4 H 352.2 V 404.4 H 375.7 V 416.4 H 352.2 V 428.4 H 383.4 V 440.4 H 340.2 Z" fill="#2699DC"/>
+  </g>
+</svg>
