@@ -1,6 +1,5 @@
 # Publishes the web workbench (web/) on GitHub Pages: https://<owner>.github.io/<repo>/
-# Switched off until the repository is public (Pages is not available for private repositories on a free account, and a Pages site is public).
-# To activate: make the repository public, enable Settings > Pages > Source: GitHub Actions, then set the repository variable PAGES_ENABLED=true.
+# Needs Settings > Pages > Source: GitHub Actions and the repository variable PAGES_ENABLED=true.
 name: Pages
 on:
   push:
